@@ -9,8 +9,10 @@ import SwiftUI
 import Combine
 
 struct ContentView: View {
-    @State private var inputA = 0
-    @State private var inputB = 0
+    // Inputs start empty (with a "0" placeholder) so typing a number never
+    // has to replace an existing value first.
+    @State private var inputA = ""
+    @State private var inputB = ""
     @State private var sum = 0
     
     var body: some View {
@@ -20,10 +22,10 @@ struct ContentView: View {
                             .border(Color.gray, width: 2)
                             .padding()
                             .multilineTextAlignment(.trailing)
-                TextField("", value: $inputA, formatter: NumberFormatter())
+                TextField("0", text: $inputA)
                             .border(Color.gray, width: 2)
                             .padding()
-                            .keyboardType(.decimalPad)
+                            .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)
                             .accessibilityIdentifier("inputA")
             }
@@ -33,10 +35,10 @@ struct ContentView: View {
                             .border(Color.gray, width: 2)
                             .padding()
                             .multilineTextAlignment(.trailing)
-                TextField("", value: $inputB, formatter: NumberFormatter())
+                TextField("0", text: $inputB)
                             .border(Color.gray, width: 2)
                             .padding()
-                            .keyboardType(.decimalPad)
+                            .keyboardType(.numberPad)
                             .multilineTextAlignment(.trailing)
                             .accessibilityIdentifier("inputB")
             }
@@ -45,7 +47,7 @@ struct ContentView: View {
             HStack() {
                 Spacer()
                 Button("Calculate") {
-                    sum = inputA + inputB
+                    sum = (Int(inputA) ?? 0) + (Int(inputB) ?? 0)
                 }
                 .accessibilityIdentifier("calculate")
                 .padding()
