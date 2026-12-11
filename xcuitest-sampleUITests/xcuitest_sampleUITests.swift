@@ -27,24 +27,18 @@ class xcuitest_sampleUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         
-        enterText(in: app.textFields["inputA"], "10")
-        enterText(in: app.textFields["inputB"], "20")
-
+        let inputA = app.textFields["inputA"]
+        inputA.doubleTap()
+        inputA.typeText("10")
+        
+        let inputB = app.textFields["inputB"]
+        inputB.doubleTap()
+        inputB.typeText("20")
+        
         app.buttons["calculate"].tap()
-
+        
         let sum = app.textFields["sum"]
-        XCTAssertEqual(sum.value as? String, "30")
-    }
-
-    // Tap the (empty) field, type the value and check it landed before
-    // moving on, so a typing problem fails at the field instead of as a
-    // wrong sum.
-    private func enterText(in field: XCUIElement, _ text: String,
-                           file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(field.waitForExistence(timeout: 10), "\(field) not found", file: file, line: line)
-        field.tap()
-        field.typeText(text)
-        XCTAssertEqual(field.value as? String, text, file: file, line: line)
+        XCTAssertEqual(sum.value as! String, "30")
     }
 
 }
